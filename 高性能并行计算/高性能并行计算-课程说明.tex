@@ -1,0 +1,148 @@
+\documentclass[UTF8,a4paper,12pt,fontset=none]{ctexart}
+\usepackage[top=21mm,bottom=24mm,left=23mm,right=23mm,footskip=13mm]{geometry}
+\usepackage{amsmath}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage[table]{xcolor}
+\setCJKmainfont[AutoFakeBold=2]{SimSun}
+\setCJKsansfont[AutoFakeBold=2]{SimHei}
+\setmainfont{Times New Roman}
+\setsansfont{Times New Roman}
+\setlength{\parindent}{2\ccwd}
+\setlength{\parskip}{3pt}
+\linespread{1.29}
+\setlength{\headheight}{16pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[L]{\small 高性能并行计算}
+\fancyfoot[R]{\small\thepage\,/\,\pageref{syllabus:lastpage}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.35pt}
+\ctexset{
+  section={format=\sffamily\bfseries\large,name={,、},number=\chinese{section},afterskip=7pt,beforeskip=14pt}
+}
+\setlist[itemize]{leftmargin=2\ccwd,itemsep=3pt,topsep=4pt,parsep=0pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\sffamily\raggedright\arraybackslash}p{#1}}
+\newcommand{\topic}[2]{\textsf{\bfseries #1}\par\smallskip #2}
+
+\begin{document}
+\noindent{\sffamily\bfseries\fontsize{31pt}{40pt}\selectfont 高性能并行计算\par}
+\noindent{\fontsize{16pt}{24pt}\selectfont 课程说明\par}
+\vspace{8pt}
+\hrule height 1.1pt
+
+\section{课程概览}
+
+\begingroup
+\renewcommand{\arraystretch}{1.05}
+\arrayrulecolor{black!42}
+\noindent\begin{tabularx}{\linewidth}{@{}L{4.7\ccwd}X@{}}
+  \midrule
+  开设班级 & 生物信息学专业 2401、2402 班 \\
+  授课教师 & Gao J \\
+  开课时间 & 2026年秋季 \\
+  学分 & 2 学分 \\
+  学时 & 共 32 学时，其中课堂授课 16 学时、实验 16 学时 \\
+  考核方式 & 考察。成绩由平时成绩、实验报告和大作业组成。 \\
+  \midrule
+\end{tabularx}
+\endgroup
+
+\section{前置知识}
+
+\begin{itemize}
+  \item \textsf{Linux 基本操作。} 实验在 Linux 环境中进行，需要熟悉基本命令行操作、文件管理和 SSH 远程登录。
+  \item \textsf{计算机网络基础。} 了解 IP 地址与端口的基本概念，以便理解 MPI 进程间通信。
+  \item \textsf{C/C++ 编程。} 具备基础编程能力，四次实验均要求使用 C 语言完成。
+  \item \textsf{Python 基础。} 熟悉 Python 的基本语法，便于学习最后一次课介绍的 mpi4py。
+\end{itemize}
+
+\section{学习内容}
+
+\begingroup
+\small
+\arrayrulecolor{black!35}
+\noindent\begin{tabularx}{\linewidth}{@{}Y@{\hspace{7mm}}Y@{}}
+  \midrule
+  \topic{1. 高性能计算与并行基础}{
+  认识多核处理器、集群和共享内存或分布式内存环境。了解用于评价并行化效果的指标，包括运行时间、加速比和并行效率。}
+  &
+  \topic{2. OpenMP 共享内存编程}{
+  掌握并行区域、变量作用域、循环调度和归约。根据数据依赖选择同步方式，理解数据竞争、负载不均和伪共享如何影响程序。}
+  \\
+  \midrule
+  \topic{3. MPI 消息传递编程}{
+  掌握进程编号、通信子和消息匹配，理解阻塞与非阻塞收发以及死锁的成因。根据数据来源和结果去向选择广播、分发、收集或归约。}
+  &
+  \topic{4. MPI 进阶与并行算法}{
+  了解派生数据类型和进程拓扑，以矩阵向量运算和网格迭代为例，理解数据分块、相邻进程交换边界和汇总局部结果的过程。}
+  \\
+  \midrule
+  \topic{5. MPI 与 OpenMP 混合编程}{
+  用 MPI 在进程间分配数据和交换结果，用 OpenMP 在进程内划分工作。理解 MPI 的线程支持级别，并比较不同进程数和线程数组合的性能。}
+  &
+  \topic{6. Python 并行与专业应用}{
+  使用 mpi4py 实现进程间通信，区分 Python 对象和 NumPy 数组的传输方式。结合序列统计、比对或测序数据处理分析数据分块与结果合并。CUDA 异构编程可作为拓展方向。}
+  \\
+  \midrule
+\end{tabularx}
+\endgroup
+
+\newpage
+
+\section{实验安排}
+
+四次实验均以圆周率 $\pi$ 的数值计算为任务。四种实现可以使用相同的输入规模和串行基线，便于比较线程分工、进程通信与结果归约的开销。
+
+\vspace{5pt}
+\noindent
+\begin{tabularx}{\linewidth}{p{2.8\ccwd}p{11\ccwd}X}
+  \toprule
+  \rowcolor{black!7}
+  \textsf{次序} & \textsf{实验主题} & \textsf{学习重点} \\
+  \midrule
+  一 & OpenMP 共享内存并行 & 划分循环迭代并归约各线程的部分和。 \\[5pt]
+  二 & MPI 点对点通信 & 按进程分配计算区间，用匹配的收发汇总部分和。 \\[5pt]
+  三 & MPI 广播与归约 & 广播计算参数，用集合归约合并各进程的结果。 \\[5pt]
+  四 & MPI 与 OpenMP 混合编程 & 在进程间划分数据，在进程内用线程完成局部计算。 \\
+  \bottomrule
+\end{tabularx}
+
+\vspace{12pt}
+\noindent\textsf{\bfseries 实验记录建议}\par
+\noindent 先验证输出，再固定输入规模和计时范围，记录运行时间、进程数和线程数。混合实验分别注明进程数与每进程线程数。
+
+\vspace{4pt}
+\begingroup
+\renewcommand{\arraystretch}{1.24}
+\arrayrulecolor{black!42}
+\noindent\begin{tabularx}{\linewidth}{@{}p{0.43\linewidth}Y Y@{}}
+  \midrule
+  \textsf{运行时间} & \textsf{加速比} & \textsf{并行效率} \\
+  串行时间 $T_1$、使用 $p$ 个计算资源时的运行时间 $T_p$
+    & $S_p = T_1 / T_p$ & $E_p = S_p / p$ \\
+  \midrule
+\end{tabularx}
+\endgroup
+
+\vspace{5pt}
+\section{大作业}
+
+以下三项任选两项。
+
+\begin{enumerate}[leftmargin=2.4\ccwd,itemsep=5pt,topsep=4pt]
+  \item \textsf{课程学习心得与建议。} 撰写约 1000 字，结合学习和实验经历提出建议。
+  \item \textsf{生物信息学中的并行计算应用。} 选择一个相关应用，撰写一份课程论文报告。
+  \item \textsf{矩阵运算的高性能并行实现。} 独立编写矩阵相关运算的高性能并行代码，禁止借助 AI，并撰写一份课程论文报告。
+\end{enumerate}
+
+\vspace{5pt}
+\section{提交方式}
+
+实验报告和大作业均须打印，统一提交纸质版。
+\label{syllabus:lastpage}
+
+\end{document}
