@@ -1,0 +1,159 @@
+\documentclass[UTF8,a4paper,12pt,fontset=none]{ctexart}
+\usepackage[top=21mm,bottom=24mm,left=23mm,right=23mm,footskip=13mm]{geometry}
+\usepackage{amsmath}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage[table]{xcolor}
+\setCJKmainfont[AutoFakeBold=2]{SimSun}
+\setCJKsansfont[AutoFakeBold=2]{SimHei}
+\setmainfont{Times New Roman}
+\setsansfont{Times New Roman}
+\setlength{\parindent}{2\ccwd}
+\setlength{\parskip}{3pt}
+\linespread{1.29}
+\setlength{\headheight}{16pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[L]{\small Perl 语言}
+\fancyfoot[R]{\small\thepage\,/\,\pageref{syllabus:lastpage}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.35pt}
+\ctexset{
+  section={format=\sffamily\bfseries\large,name={,、},number=\chinese{section},afterskip=7pt,beforeskip=14pt}
+}
+\setlist[itemize]{leftmargin=2\ccwd,itemsep=3pt,topsep=4pt,parsep=0pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\sffamily\raggedright\arraybackslash}p{#1}}
+\newcommand{\topic}[2]{\textsf{\bfseries #1}\par\smallskip #2}
+
+\begin{document}
+\noindent{\sffamily\bfseries\fontsize{31pt}{40pt}\selectfont Perl 语言\par}
+\noindent{\fontsize{16pt}{24pt}\selectfont 课程说明\par}
+\vspace{8pt}
+\hrule height 1.1pt
+
+\section{课程概览}
+
+\begingroup
+\renewcommand{\arraystretch}{1.05}
+\arrayrulecolor{black!42}
+\noindent\begin{tabularx}{\linewidth}{@{}L{4.7\ccwd}X@{}}
+  \midrule
+  开设班级 & 生物信息学专业 2401、2402 班 \\
+  授课教师 & Liu R \\
+  开课时间 & 2026年秋季 \\
+  学分 & 2 学分 \\
+  学时 & 共 32 学时，其中课堂授课 16 学时、上机 16 学时 \\
+  考核方式 & 考查。成绩由上机作业（30\%）、课程项目（40\%）和文献汇报（30\%）组成。 \\
+  \midrule
+\end{tabularx}
+\endgroup
+
+\section{前置知识}
+
+\begin{itemize}
+  \item \textsf{计算机基本操作。} 需自行安装 Perl 解释器，会用编辑器编写脚本并在命令行运行。
+  \item \textsf{程序设计基础。} 了解变量、分支、循环和函数；有 C 语言基础更易理解上下文和引用。
+  \item \textsf{分子生物学常识。} 练习以核酸和蛋白质序列为对象，需了解碱基与 FASTA 格式。
+  \item \textsf{英文文档阅读。} Perl 的官方文档与 CPAN 模块说明以英文为主。
+\end{itemize}
+
+\section{学习内容}
+
+\begingroup
+\small
+\arrayrulecolor{black!35}
+\noindent\begin{tabularx}{\linewidth}{@{}Y@{\hspace{7mm}}Y@{}}
+  \midrule
+  \topic{1. Perl 语言简介}{
+  认识 Perl 的由来与适用场景，完成解释器的安装和运行，熟悉 perldoc 帮助系统与 CPAN 模块库。}
+  &
+  \topic{2. 列表与数组}{
+  掌握标量变量的命名与内插，理解列表和数组的关系。用索引、切片和 qw 组织数据，借助 push、sort、map 完成增删与重排。}
+  \\
+  \midrule
+  \topic{3. 哈希}{
+  用“键/值”对组织一一对应的数据。掌握哈希赋值与元素访问，用 keys、values、each 遍历，通过 reverse 和切片批量读写。}
+  &
+  \topic{4. 输入输出与文件目录}{
+  从标准输入和命令行参数读取数据，用 printf 控制输出格式。掌握文件句柄的读写与关闭，用目录函数和 glob 批量处理文件。}
+  \\
+  \midrule
+  \topic{5. 子程序}{
+  把重复操作封装为子程序。理解 \texttt{@\_} 的参数传递、返回值约定和 my 与 local 的作用域差别，学会用引用传递数组。}
+  &
+  \topic{6. 正则表达式与模式匹配}{
+  用模式描述字符串的特征。掌握元字符、字符类、锚位与量词，用分组抽取子串，通过 s/// 与 tr/// 完成替换和转换。}
+  \\
+  \midrule
+\end{tabularx}
+\endgroup
+
+\newpage
+
+\section{上机安排}
+
+六次上机围绕生物序列处理展开，逐步把同一任务改写为可复用的子程序。
+
+\vspace{5pt}
+\noindent
+\begin{tabularx}{\linewidth}{p{2.8\ccwd}p{8.6\ccwd}X}
+  \toprule
+  \rowcolor{black!7}
+  \textsf{次序} & \textsf{上机主题} & \textsf{学习重点} \\
+  \midrule
+  一 & 标量与流程控制 & 编写碱基组成统计脚本，练习内插、分支与循环。 \\[4pt]
+  二 & 列表与数组 & 把序列读入数组，用切片、sort 与 splice 截取统计。 \\[4pt]
+  三 & 哈希 & 以密码子或基因名为键建表，统计频次并按序输出。 \\[4pt]
+  四 & 文件与目录 & 批量读取目录下的序列文件，按统一格式输出汇总。 \\[4pt]
+  五 & 子程序 & 封装序列处理子程序，用引用传递数组并递归调用。 \\[4pt]
+  六 & 正则表达式 & 从 FASTA 与 GenBank 注释中抽取字段并清理。 \\
+  \bottomrule
+\end{tabularx}
+
+\vspace{8pt}
+\noindent\textsf{\bfseries 上机记录建议}\par
+\noindent 先确认输出正确，再固定数据集与运行方式，记录处理时间与内存占用，并注明数据规模。
+
+\vspace{3pt}
+\begingroup
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{black!42}
+\noindent\begin{tabularx}{\linewidth}{@{}Y Y Y@{}}
+  \midrule
+  \textsf{运行时间} & \textsf{峰值内存} & \textsf{代码规模} \\
+  time 记录的耗时
+    & time -v 的常驻内存
+    & 统计有效代码行数 \\
+  \midrule
+\end{tabularx}
+\endgroup
+
+\vspace{4pt}
+\section{课程项目}
+
+项目围绕 DNA 结合蛋白的绑定残基预测，用 Perl 脚本完成数据准备与结果整理。
+
+\begin{enumerate}[leftmargin=2.4\ccwd,itemsep=5pt,topsep=4pt]
+  \item \textsf{上半部分：绑定残基的定义与可视化。} 明确判定标准，从结构文件中提取残基信息，统计分布并绘图。
+  \item \textsf{下半部分：特征提取与预测效果评价。} 构造序列与结构特征，实现分类流程，用准确率与召回率评价结果。
+\end{enumerate}
+
+\vspace{4pt}
+\section{文献汇报}
+
+自由组队，每组 3 至 5 人，文献由老师随机分配，每组汇报 15 分钟，最后一次课进行。
+
+\vspace{4pt}
+\section{提交方式}
+
+\begin{itemize}
+  \item \textsf{上机作业。} 代码发送到老师邮箱，邮件主题注明班级、学号与姓名。
+  \item \textsf{课程项目。} 提交一份 PDF 报告和源代码，打包成一个压缩包。
+  \item \textsf{文献汇报。} 小组制作汇报 PPT，推选一名成员主讲。
+\end{itemize}
+\label{syllabus:lastpage}
+
+\end{document}
